@@ -68,10 +68,11 @@ without opening the browser.
 ## Run as an app (system tray)
 
 No terminal needed. **Double-click `nvitop-ui.vbs`** (repo root) and the whole
-stack starts behind a system-tray icon; a balloon confirms when it's ready. The
-`.vbs` launches with no console window and resolves the repo from its own
-location, so it works wherever the repo lives. App mode does **not** auto-open
-the browser — open the dashboard from the tray (below) when you want it.
+stack starts behind a system-tray icon, then opens the dashboard once Grafana is
+up; a balloon confirms when it's ready. The `.vbs` launches with no console
+window and resolves the repo from its own location, so it works wherever the
+repo lives. (Restart from the tray reuses your existing tab instead of spawning
+a new one.)
 
 Right-click the tray icon for:
 

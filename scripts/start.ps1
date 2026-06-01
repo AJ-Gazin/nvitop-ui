@@ -85,12 +85,16 @@ $prometheus = Start-Process $promExe `
 # --- Launch Grafana ----------------------------------------------------------
 $gHome = (scoop prefix grafana).Trim()
 $grafanaIni  = Join-Path $RepoRoot 'grafana\grafana.ini'
+# Land on our dashboard, not Grafana's generic "Welcome to Grafana" home page.
+# Injected here (not in grafana.ini) to keep the .ini path-portable.
+$homeDash = Join-Path $RepoRoot 'grafana\dashboards\nvitop-5090.json'
 $grafanaArgs = @(
     "--homepath=$gHome",
     "--config=$grafanaIni",
     "cfg:default.server.http_port=$GrafanaPort",
     "cfg:default.paths.data=$grafData",
-    "cfg:default.paths.provisioning=$(Join-Path $RunDir 'provisioning')"
+    "cfg:default.paths.provisioning=$(Join-Path $RunDir 'provisioning')",
+    "cfg:default.dashboards.default_home_dashboard_path=$homeDash"
 )
 $serverExe = Join-Path $gHome 'bin\grafana-server.exe'
 Write-Host "==> Starting Grafana         127.0.0.1:$GrafanaPort  (homepath $gHome)"

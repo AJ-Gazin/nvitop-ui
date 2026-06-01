@@ -33,6 +33,21 @@ function Show-Balloon {
     $script:Icon.ShowBalloonTip(4000, $Title, $Text, $Level)
 }
 
+function Wait-Grafana {
+    # Poll Grafana's health endpoint so we open the browser only once it can
+    # actually serve the dashboard (start.ps1 -NoBrowser skips its own wait).
+    param([int]$TimeoutSec = 20)
+    $deadline = (Get-Date).AddSeconds($TimeoutSec)
+    while ((Get-Date) -lt $deadline) {
+        try {
+            $h = Invoke-RestMethod "http://localhost:$GrafanaPort/api/health" -TimeoutSec 2
+            if ($h.database -eq 'ok') { return $true }
+        } catch { }
+        Start-Sleep -Milliseconds 800
+    }
+    return $false
+}
+
 function Invoke-Stack {
     # Runs start.ps1/stop.ps1 by path so they resolve config.ps1 via their own
     # $PSScriptRoot. start.ps1 uses `exit 1` on a port conflict; called with &,
@@ -122,6 +137,8 @@ try {
 try {
     $code = Invoke-Stack start
     if ($code -eq 0) {
+        Wait-Grafana | Out-Null               # let Grafana come up before opening
+        Start-Process $script:DashboardUrl     # open the dashboard once, on launch
         Show-Balloon -Text "GPU dashboard ready -> http://localhost:$GrafanaPort"
     } else {
         # Most likely a port is in use (the stack may already be up another way).
