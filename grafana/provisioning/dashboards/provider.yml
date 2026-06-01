@@ -1,0 +1,15 @@
+# Grafana dashboard provider (TEMPLATE).
+#
+# scripts/start.ps1 replaces __DASHBOARDS_PATH__ with the absolute path to
+# grafana/dashboards and writes the result under .run/provisioning/dashboards/.
+apiVersion: 1
+
+providers:
+  - name: nvitop-ui
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: __DASHBOARDS_PATH__
+      foldersFromFilesStructure: false

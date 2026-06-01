@@ -1,0 +1,386 @@
+{
+  "uid": "nvitop-5090",
+  "title": "nvitop - RTX 5090",
+  "tags": ["nvitop", "gpu", "nvidia"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "2s",
+  "time": { "from": "now-15m", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "gpu",
+        "label": "GPU",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+        "query": { "qryType": 1, "query": "label_values(gpu_utilization_Percentage, index)", "refId": "gpu" },
+        "definition": "label_values(gpu_utilization_Percentage, index)",
+        "refresh": 1,
+        "sort": 3,
+        "includeAll": false,
+        "multi": false,
+        "current": { "text": "0", "value": "0" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "gauge",
+      "title": "GPU Utilization",
+      "gridPos": { "h": 6, "w": 5, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 80 },
+            { "color": "red", "value": 95 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showThresholdLabels": false, "showThresholdMarkers": true
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_utilization_Percentage{index=\"$gpu\"}" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "gauge",
+      "title": "VRAM Used",
+      "gridPos": { "h": 6, "w": 5, "x": 5, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes", "min": 0, "max": 34359738368,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 25769803776 },
+            { "color": "red", "value": 31138512896 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showThresholdLabels": false, "showThresholdMarkers": true
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_memory_used_MiB{index=\"$gpu\"} * 1024 * 1024", "legendFormat": "used" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "Power",
+      "gridPos": { "h": 6, "w": 5, "x": 10, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "watt", "min": 0, "max": 600,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 450 },
+            { "color": "red", "value": 550 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showThresholdLabels": false, "showThresholdMarkers": true
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_power_usage_W{index=\"$gpu\"}" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "Temperature",
+      "gridPos": { "h": 6, "w": 5, "x": 15, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius", "min": 0, "max": 100,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 60 },
+            { "color": "red", "value": 83 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showThresholdLabels": false, "showThresholdMarkers": true
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_temperature_C{index=\"$gpu\"}" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "gauge",
+      "title": "Fan",
+      "gridPos": { "h": 6, "w": 4, "x": 20, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 70 },
+            { "color": "red", "value": 90 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showThresholdLabels": false, "showThresholdMarkers": true
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_fan_speed_Percentage{index=\"$gpu\"}" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Utilization",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "spanNulls": true }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_utilization_Percentage{index=\"$gpu\"}", "legendFormat": "GPU" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_memory_percent_Percentage{index=\"$gpu\"}", "legendFormat": "VRAM" },
+        { "refId": "C", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_encoder_utilization_Percentage{index=\"$gpu\"}", "legendFormat": "Encoder" },
+        { "refId": "D", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_decoder_utilization_Percentage{index=\"$gpu\"}", "legendFormat": "Decoder" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "VRAM Used vs Total",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes", "min": 0,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "spanNulls": true }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Total" },
+            "properties": [ { "id": "custom.fillOpacity", "value": 0 }, { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [10, 10] } } ] }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_memory_used_MiB{index=\"$gpu\"} * 1024 * 1024", "legendFormat": "Used" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_memory_total_MiB{index=\"$gpu\"} * 1024 * 1024", "legendFormat": "Total" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Power vs Limit",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "watt", "min": 0,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "spanNulls": true }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Limit" },
+            "properties": [ { "id": "custom.fillOpacity", "value": 0 }, { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [10, 10] } } ] }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_power_usage_W{index=\"$gpu\"}", "legendFormat": "Usage" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_power_limit_W{index=\"$gpu\"}", "legendFormat": "Limit" }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Temperature",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius", "min": 0,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "spanNulls": true },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 60 },
+            { "color": "red", "value": 83 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_temperature_C{index=\"$gpu\"}", "legendFormat": "Temp" }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Clocks (MHz)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 22 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none", "min": 0,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 0, "showPoints": "never", "spanNulls": true }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_clock_sm_MHz{index=\"$gpu\"}", "legendFormat": "SM" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_clock_memory_MHz{index=\"$gpu\"}", "legendFormat": "Memory" },
+        { "refId": "C", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_clock_graphics_MHz{index=\"$gpu\"}", "legendFormat": "Graphics" }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "PCIe Throughput (MiB/s)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 22 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none", "min": 0,
+          "custom": { "drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "spanNulls": true }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_pcie_tx_throughput_MiBps{index=\"$gpu\"}", "legendFormat": "Tx" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "expr": "gpu_pcie_rx_throughput_MiBps{index=\"$gpu\"}", "legendFormat": "Rx" }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "GPU Processes",
+      "description": "Per-process dedicated GPU memory and GPU utilization from the Windows WDDM performance counters (the same source Task Manager uses), served by gpu_mem_exporter. NVML/nvitop cannot report these per-process on Windows.",
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 30 },
+      "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+      "targets": [
+        { "refId": "A", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "format": "table", "instant": true, "range": false,
+          "expr": "gpu_process_dedicated_memory_bytes" },
+        { "refId": "B", "datasource": { "type": "prometheus", "uid": "nvitop-prom" },
+          "format": "table", "instant": true, "range": false,
+          "expr": "gpu_process_utilization_percent" }
+      ],
+      "transformations": [
+        { "id": "merge", "options": {} },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true, "__name__": true, "job": true, "instance": true
+            },
+            "renameByName": {
+              "process": "Process", "pid": "PID", "username": "User", "command": "Command",
+              "Value #A": "GPU Mem (Dedicated)", "Value #B": "GPU %"
+            },
+            "indexByName": {
+              "process": 0, "pid": 1, "username": 2, "Value #B": 3, "Value #A": 4, "command": 5
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "align": "auto", "filterable": true } },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "GPU Mem (Dedicated)" },
+            "properties": [
+              { "id": "unit", "value": "bytes" },
+              { "id": "custom.width", "value": 160 },
+              { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient" } },
+              { "id": "max", "value": 34359738368 },
+              { "id": "color", "value": { "mode": "continuous-GrYlRd" } }
+            ] },
+          { "matcher": { "id": "byName", "options": "GPU %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "min", "value": 0 },
+              { "id": "max", "value": 100 },
+              { "id": "custom.width", "value": 110 },
+              { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient" } },
+              { "id": "color", "value": { "mode": "continuous-GrYlRd" } }
+            ] },
+          { "matcher": { "id": "byName", "options": "Process" },
+            "properties": [ { "id": "custom.width", "value": 220 } ] },
+          { "matcher": { "id": "byName", "options": "PID" },
+            "properties": [ { "id": "custom.width", "value": 80 } ] },
+          { "matcher": { "id": "byName", "options": "User" },
+            "properties": [ { "id": "custom.width", "value": 180 } ] }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [ { "displayName": "GPU Mem (Dedicated)", "desc": true } ]
+      }
+    }
+  ]
+}

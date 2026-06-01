@@ -1,0 +1,20 @@
+# Prometheus scrape config for nvitop-ui.
+#
+# This is a TEMPLATE. scripts/start.ps1 reads it, substitutes the __*_PORT__
+# tokens from scripts/config.ps1, and writes the result to .run/prometheus.yml
+# (the file Prometheus is actually launched with). Edit ports in config.ps1.
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  # nvitop-exporter (NVML): GPU/host/process metrics.
+  - job_name: nvitop-exporter
+    static_configs:
+      - targets: ['localhost:__EXPORTER_PORT__']
+
+  # gpu_mem_exporter (WDDM perf counters): per-process dedicated GPU VRAM,
+  # which NVML cannot report on Windows.
+  - job_name: gpu-mem-exporter
+    static_configs:
+      - targets: ['localhost:__GPUMEM_PORT__']

@@ -1,0 +1,9 @@
+# Runtime state (PIDs) and rendered configs
+.run/
+
+# Prometheus TSDB + Grafana data/logs/plugins
+data/
+
+# Local planning docs (not part of the published project)
+PLAN.md
+handoff.md
