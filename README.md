@@ -62,7 +62,34 @@ scripts\stop.ps1
 ```
 
 `start.ps1` opens <http://localhost:3300> straight to the **nvitop - RTX 5090**
-dashboard (anonymous admin, no login).
+dashboard (anonymous admin, no login). Pass `-NoBrowser` to start the stack
+without opening the browser.
+
+## Run as an app (system tray)
+
+No terminal needed. **Double-click `nvitop-ui.vbs`** (repo root) and the whole
+stack starts behind a system-tray icon; a balloon confirms when it's ready. The
+`.vbs` launches with no console window and resolves the repo from its own
+location, so it works wherever the repo lives. App mode does **not** auto-open
+the browser — open the dashboard from the tray (below) when you want it.
+
+Right-click the tray icon for:
+
+| Menu | Action |
+|---|---|
+| **Open Dashboard** | open the Grafana dashboard (also: double-click the icon) |
+| **Status** | show which components are listening |
+| **Restart** | stop, then start the stack |
+| **Quit** | **stop everything** and remove the icon |
+
+**Quit (or logging off / shutting down) runs the same graceful teardown as
+`stop.ps1`** — it kills the detached `uvx`/`uv` exporter workers and frees all
+four ports, leaving nothing running. Launching a second time just opens the
+dashboard (a named mutex keeps it to one instance).
+
+Want a pinnable launcher? Run `scripts\install-shortcut.ps1` to drop Desktop +
+Start-Menu shortcuts (with the custom icon) that you can pin to the taskbar.
+Regenerate the icon any time with `uv run --script scripts\make-icon.py`.
 
 ## Endpoints
 

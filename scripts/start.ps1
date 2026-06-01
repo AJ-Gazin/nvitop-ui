@@ -1,5 +1,9 @@
 # start.ps1 - pre-flight ports, render configs from config.ps1, launch the
 # three processes (exporter / Prometheus / Grafana), record PIDs, open the UI.
+#
+# -NoBrowser : start the stack but don't auto-open Grafana (the tray app passes
+#              this, since it surfaces the dashboard via its own Open Dashboard).
+param([switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\config.ps1"
 
@@ -117,6 +121,10 @@ Write-Host "  gpu-mem     http://localhost:$GpuMemPort/metrics"
 Write-Host "  prometheus  http://localhost:$PrometheusPort"
 Write-Host "  grafana     http://localhost:$GrafanaPort"
 Write-Host ''
-Write-Host 'Opening Grafana (give it a few seconds to provision the dashboard)...' -ForegroundColor Green
-Start-Sleep -Seconds 4
-Start-Process "http://localhost:$GrafanaPort"
+if ($NoBrowser) {
+    Write-Host "Started. Open http://localhost:$GrafanaPort when Grafana has provisioned." -ForegroundColor Green
+} else {
+    Write-Host 'Opening Grafana (give it a few seconds to provision the dashboard)...' -ForegroundColor Green
+    Start-Sleep -Seconds 4
+    Start-Process "http://localhost:$GrafanaPort"
+}
